@@ -1,29 +1,28 @@
 package com.joysistvi.model;
 
+import java.time.LocalDateTime;
+
 public class Author {
     private int id;
-    private String name;
+    private String fullName;
+    private String bio;
     private boolean archived;
+    private LocalDateTime createdAt;
 
     public Author() {}
-
-    public Author(int id, String name, boolean archived) {
-        this.id = id;
-        this.name = name;
-        this.archived = archived;
-    }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+
+    public String getBio() { return bio; }
+    public void setBio(String bio) { this.bio = bio; }
 
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
 
-    @Override
-    public String toString() {
-        return "Author{id=" + id + ", name='" + name + "', archived=" + archived + "}";
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

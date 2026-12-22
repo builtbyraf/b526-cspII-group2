@@ -1,17 +1,14 @@
 package com.joysistvi.model;
 
+import java.time.LocalDateTime;
+
 public class Category {
     private int id;
     private String name;
     private boolean archived;
+    private LocalDateTime createdAt;
 
     public Category() {}
-
-    public Category(int id, String name, boolean archived) {
-        this.id = id;
-        this.name = name;
-        this.archived = archived;
-    }
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
@@ -22,8 +19,6 @@ public class Category {
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
 
-    @Override
-    public String toString() {
-        return "Category{id=" + id + ", name='" + name + "', archived=" + archived + "}";
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

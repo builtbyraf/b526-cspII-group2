@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 22, 2026 at 04:38 AM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.3.37
+-- Generation Time: Dec 22, 2026 at 03:09 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `library_db`
+-- Database: `library_inventory_db`
 --
 
 -- --------------------------------------------------------
@@ -29,8 +29,10 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `authors` (
   `id` int(11) NOT NULL,
-  `name` varchar(120) NOT NULL,
-  `is_archived` tinyint(1) NOT NULL DEFAULT 0
+  `full_name` varchar(100) NOT NULL,
+  `bio` text DEFAULT NULL,
+  `is_archived` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -41,15 +43,14 @@ CREATE TABLE `authors` (
 
 CREATE TABLE `books` (
   `id` int(11) NOT NULL,
-  `title` varchar(200) NOT NULL,
-  `isbn` varchar(30) DEFAULT NULL,
+  `title` varchar(150) NOT NULL,
   `author_id` int(11) NOT NULL,
   `category_id` int(11) NOT NULL,
   `total_copies` int(11) NOT NULL DEFAULT 1,
   `available_copies` int(11) NOT NULL DEFAULT 1,
   `is_archived` tinyint(1) NOT NULL DEFAULT 0,
-  `created_at` timestamp NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ;
 
 -- --------------------------------------------------------
 
@@ -61,11 +62,11 @@ CREATE TABLE `borrow_records` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `book_id` int(11) NOT NULL,
-  `borrowed_at` timestamp NULL DEFAULT current_timestamp(),
+  `borrow_date` date NOT NULL,
   `due_date` date NOT NULL,
-  `returned_at` timestamp NULL DEFAULT NULL,
-  `status` enum('BORROWED','RETURNED','OVERDUE') NOT NULL DEFAULT 'BORROWED'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `return_date` date DEFAULT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'BORROWED'
+) ;
 
 -- --------------------------------------------------------
 
@@ -75,8 +76,9 @@ CREATE TABLE `borrow_records` (
 
 CREATE TABLE `categories` (
   `id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `is_archived` tinyint(1) NOT NULL DEFAULT 0
+  `name` varchar(50) NOT NULL,
+  `is_archived` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -88,12 +90,11 @@ CREATE TABLE `categories` (
 CREATE TABLE `inventory_logs` (
   `id` int(11) NOT NULL,
   `book_id` int(11) NOT NULL,
-  `changed_by` int(11) DEFAULT NULL,
-  `action` varchar(50) NOT NULL,
+  `action` varchar(20) NOT NULL,
   `quantity_change` int(11) NOT NULL,
-  `notes` varchar(255) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `remarks` varchar(255) DEFAULT NULL,
+  `logged_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ;
 
 -- --------------------------------------------------------
 
@@ -103,13 +104,13 @@ CREATE TABLE `inventory_logs` (
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
-  `username` varchar(50) NOT NULL,
-  `password_hash` varchar(255) NOT NULL,
   `full_name` varchar(100) NOT NULL,
-  `role` enum('USER','ADMIN') NOT NULL DEFAULT 'USER',
+  `email` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `role` varchar(20) NOT NULL DEFAULT 'USER',
   `is_archived` tinyint(1) NOT NULL DEFAULT 0,
-  `created_at` timestamp NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ;
 
 --
 -- Indexes for dumped tables
@@ -119,15 +120,14 @@ CREATE TABLE `users` (
 -- Indexes for table `authors`
 --
 ALTER TABLE `authors`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `books`
 --
 ALTER TABLE `books`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `isbn` (`isbn`),
+  ADD UNIQUE KEY `uq_books_title_author` (`title`,`author_id`),
   ADD KEY `author_id` (`author_id`),
   ADD KEY `category_id` (`category_id`);
 
@@ -151,15 +151,14 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `inventory_logs`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `book_id` (`book_id`),
-  ADD KEY `changed_by` (`changed_by`);
+  ADD KEY `book_id` (`book_id`);
 
 --
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `username` (`username`);
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -223,8 +222,7 @@ ALTER TABLE `borrow_records`
 -- Constraints for table `inventory_logs`
 --
 ALTER TABLE `inventory_logs`
-  ADD CONSTRAINT `inventory_logs_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`),
-  ADD CONSTRAINT `inventory_logs_ibfk_2` FOREIGN KEY (`changed_by`) REFERENCES `users` (`id`);
+  ADD CONSTRAINT `inventory_logs_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
