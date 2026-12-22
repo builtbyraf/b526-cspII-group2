@@ -1,4 +1,4 @@
-package com.joysistvi.config;
+package com.joysistvi.libraryinventory.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
