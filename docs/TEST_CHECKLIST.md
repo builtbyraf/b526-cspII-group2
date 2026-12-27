@@ -5,7 +5,7 @@
 **Repository:** `builtbyraf/b526-cspII-group2`  
 **Group:** Group 2 — Joysis Tech Voc Inc. (B526)    
 **Developers:** John Rafael Lirio, Jhim Deiniel Manalo, Henry Cerilla     
-**QA & Documentation Team:** Lyzza Soto, Daniela Valdez, Ethel Jan Estaris 
+**QA & Documentation Team:** Lyzza Soto, Daniela Valdez, Ethel Jan Estaris    
 **Database:** `library_inventory_db` (`localhost:3306`, user `root`, empty password)  
 **Build / Commit:** `main`  
 **Date Tested:** `YYYY-MM-DD`
