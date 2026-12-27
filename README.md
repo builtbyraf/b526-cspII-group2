@@ -2,7 +2,6 @@
 
 A Java console-based CRUD and inventory management application with MySQL/JDBC integration built by **Group 2 — Joysis Tech Voc Inc. (B526)** for managing library books, authors, categories, borrowing records, inventory audit logs, and user accounts with role-based access (`ADMIN` and `USER`).
 
-> \*\*Status:\*\* Ready for QA sign-off — complete verification notes and tester dates in `docs/TEST\_CHECKLIST.md` before final submission.
 
 ## Quick Start
 
