@@ -19,9 +19,11 @@ A Java console-based CRUD and inventory management application with MySQL/JDBC i
 
 ## Diagrams \& Documentation
 
-* **Use Case Diagram:** `docs/library\_use\_case\_diagram.png`
-* **Entity-Relationship Diagram:** `docs/library\_inventory\_db\_erd.png`
-* **Manual QA Checklist:** [`docs/TEST\_CHECKLIST.md`](docs/TEST_CHECKLIST.md)
+## Diagrams & Documentation
+
+- **Use Case Diagram:** [`docs/library_use_case_diagram.png`](docs/library_use_case_diagram.png)
+- **Entity-Relationship Diagram:** [`docs/library_inventory_db_erd.png`](docs/library_inventory_db_erd.png)
+- **Manual QA Checklist:** [`docs/TEST_CHECKLIST.md`](docs/TEST_CHECKLIST.md)
 
 ## Features \& Role Access
 
