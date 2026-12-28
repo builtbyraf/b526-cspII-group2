@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 23, 2026 at 05:08 PM
+-- Generation Time: Dec 28, 2026 at 03:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -231,9 +231,10 @@ INSERT INTO `inventory_logs` (`id`, `book_id`, `action`, `quantity_change`, `rem
 (11, 8, 'BORROWED', -1, 'Borrowed by John Rafael Lirio (Record #1)', '2026-12-23 14:00:54'),
 (12, 5, 'BORROWED', -1, 'Borrowed by John Rafael Lirio (Record #2)', '2026-12-23 14:02:36'),
 (13, 8, 'RETURNED', 1, 'Returned by John Rafael Lirio (Record #1)', '2026-12-23 14:02:48'),
-(14, 11, 'ADDED', 9, 'Initial stock for \"El Filibustrerimo\"', '2026-12-23 14:04:35'),
+(14, 11, 'ADDED', 9, 'Initial stock for \"El Filibusterismo\"', '2026-12-23 14:04:35'),
 (15, 1, 'ADDED', 4, 'Stock updated via book edit for \"Noli Me Tangere\"', '2026-12-23 14:06:13'),
 (16, 6, 'BORROWED', -1, 'Borrowed by Jhim Deiniel Manalo (Record #3)', '2026-12-23 14:35:16'),
+(17, 10, 'BORROWED', -1, 'Borrowed by Daniela Valdez (Record #4)', '2026-12-23 06:36:00'),
 (18, 7, 'RETURNED', 3, NULL, '2026-12-23 14:54:47'),
 (19, 12, 'ADDED', 3, 'Initial stock for \"Makamisa\"', '2026-12-23 15:56:29'),
 (20, 13, 'ADDED', 3, 'Initial stock for \"Aguinaldo\'s Breakfast\"', '2026-12-23 15:56:29'),
@@ -370,7 +371,7 @@ ALTER TABLE `borrow_records`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `inventory_logs`

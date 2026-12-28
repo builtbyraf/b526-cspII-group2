@@ -3,9 +3,9 @@
 ## Manual Testing Checklist
 
 **Repository:** `builtbyraf/b526-cspII-group2`  
-**Group:** Group 2 — Joysis Tech Voc Inc. (B526)    
-**Developers:** John Rafael Lirio, Jhim Deiniel Manalo, Henry Cerilla     
-**QA & Documentation Team:** Lyzza Soto, Daniela Valdez, Ethel Jan Estaris    
+**Group:** Group 2 — Joysis Tech Voc Inc. (B526)  
+**Developers:** John Rafael Lirio, Jhim Deiniel Manalo, Henry Cerilla  
+**QA & Documentation Team:** Lyzza Soto, Daniela Valdez, Ethel Jan Estaris  
 **Database:** `library_inventory_db` (`localhost:3306`, user `root`, empty password)  
 **Build / Commit:** `main`  
 **Date Tested:** `YYYY-MM-DD`
@@ -16,16 +16,18 @@
 * `[x]` Passed
 * `[!]` Failed / Needs Fix
 
-## 1. Startup, Clean Import & Database Connection
+## 1. Startup, Build, Clean Import & Database Connection
 
+* [ ] `mvn compile` succeeds cleanly on Java 17 with zero compilation errors
 * [ ] Re-importing `database/library_inventory_db.sql` into a fresh database in phpMyAdmin succeeds with zero SQL errors
 * [ ] All 6 tables exist with exact seeded counts:
   * [ ] `authors`: **26** active rows (IDs `1–10`, `12–27`)
-  * [ ] `books`: **45** active rows (IDs `1–45`)
+  * [ ] `books`: **45** active rows (IDs `1–45`, `183/186` copies available)
   * [ ] `categories`: **18** rows (**17** active, **1** archived: ID `7` `Reference`)
-  * [ ] `borrow_records`: **4** rows (**1** `RETURNED` ID `1`, **3** active `BORROWED` IDs `2–4`)
-  * [ ] `inventory_logs`: **51** rows (IDs `1–16`, `18–42`, `50–59`)
+  * [ ] `borrow_records`: **4** rows (**1** `RETURNED` ID `1`, **3** active `BORROWED` IDs `2–4`, due `2026-12-30`)
+  * [ ] `inventory_logs`: **51** rows in raw dump (IDs `1–16`, `18–42`, `50–59`) — *or **52** rows (`1–42`, `50–59`) if patch row `#17` is added; **51** rows (`1–17`, `19–42`, `50–59`) if row `#18` is also deleted*
   * [ ] `users`: **4** active rows (1 `ADMIN`: `admin`, 3 `USER`: `rafael.lirio@library.local`, `jhim@example.com`, `daniela@gmail.com`)
+* [ ] `CHECK` constraints are present and enforced if the SQL patch was applied (negative stock, invalid role/status, or mismatched log sign rejected with MariaDB error `4025`)
 * [ ] `DatabaseConfig.java` connects to `jdbc:mysql://localhost:3306/library_inventory_db` with `root` / `""`
 * [ ] Launches cleanly to the `LIBRARY INVENTORY SYSTEM` Auth Menu when MySQL is running
 * [ ] Prints `✖ Database connection failed:` and exits cleanly when MySQL is stopped
@@ -37,7 +39,8 @@
 * [ ] Email login is case-insensitive and trims leading/trailing spaces
 * [ ] Blank email or password prints `Validation Error: Email and password are required.` and does **not** consume a login attempt
 * [ ] Invalid credentials show remaining attempts (`2 attempts remaining`, then `1 attempt remaining`)
-* [ ] 3 failed attempts print `Too many failed login attempts. Please try again later.` and return to the Auth Menu
+* [ ] Invalid/corrupted BCrypt hash prints `Login Error: Account password hash is invalid. Please update it in Users Management.` and counts as a failed attempt
+* [ ] 3 failed attempts print `✖ Too many failed login attempts. Please try again later.` and return to the Auth Menu
 * [ ] Archived / inactive account cannot log in
 * [ ] `2. Register` validates:
   * [ ] Full name required, max **100** chars
@@ -45,7 +48,7 @@
   * [ ] Duplicate active email prints `Validation Error: Email already exists.`
   * [ ] Duplicate archived email prints `Validation Error: Email already exists in archived users. Restore them instead.`
   * [ ] Password min **8** chars (trimmed)
-* [ ] `2. Register` assigns the `USER` role automatically and hashes password with BCrypt
+* [ ] `2. Register` assigns the `USER` role automatically, hashes password with BCrypt, prints `✔ Account registered. You can now log in.`, pauses, and returns to the Auth Menu (failed registration also pauses and returns to the Auth Menu)
 * [ ] Invalid menu numbers or non-numeric input show an error without crashing
 * [ ] `0. Exit` prints `Goodbye!` and closes cleanly
 
@@ -56,46 +59,46 @@
   * [ ] `2. View Available Books` excludes archived books and books with `AVAIL = 0`
   * [ ] `3. View Book Details & Stock` shows `AVAILABLE` / `UNAVAILABLE` accurately
   * [ ] Entering `0` cancels; negative ID, missing/archived ID, or non-numeric input shows an error
-  * [ ] `0. Back` returns to the User Dashboard
+  * [ ] `0. Back` returns straight to the User Dashboard (no extra pause)
 * [ ] **2. Search / View Book Details**
-  * [ ] Keyword search filters active books by title, author, or category
+  * [ ] Keyword search filters active books by title, author, or category; blank keyword skips search silently
   * [ ] Blank or `0` skips ID inspection; valid ID displays book details & stock
   * [ ] Negative ID or non-numeric input shows an error
 * [ ] **3. Borrow a Book**
   * [ ] Displays only available active books; entering `0` cancels; negative ID shows an error
   * [ ] Rejects archived books and books with `0` available copies
-  * [ ] Rejects due date before today (`Due date cannot be before today`)
+  * [ ] Rejects due date before today (`Validation Error: Due date cannot be before today`)
   * [ ] Blank due date defaults to **+7 days**; invalid date format re-prompts (`YYYY-MM-DD`)
-  * [ ] `available_copies` decrements by `1` in both CLI and phpMyAdmin, `return_date` is `NULL`, and `BORROWED` (`-1`) logs to `inventory_logs`
+  * [ ] `available_copies` decrements by `1` in both CLI and phpMyAdmin, `return_date` is `NULL`, and `BORROWED` (`-1`) is inserted into `inventory_logs`
 * [ ] **4. View Currently Borrowed & Due**
   * [ ] Shows only the signed-in user's unreturned records (`BORROWED` / `OVERDUE`)
-  * [ ] Past-due unreturned records display as `OVERDUE`
+  * [ ] Past-due unreturned records display as `OVERDUE` (display-only until `Update Due Date` persists it)
 * [ ] **5. View My Borrow History**
   * [ ] Shows both active and `RETURNED` records belonging only to the signed-in user
 * [ ] **6. Return a Borrowed Book**
+  * [ ] If the user has no active borrows, displays `No borrow records found.` and returns without prompting for an ID
   * [ ] Entering `0` cancels; negative ID shows an error
-  * [ ] Entering another user's borrow record ID is blocked
-  * [ ] Returning an already-`RETURNED` record is blocked
+  * [ ] When the user has active borrows, entering another user's record ID or an already-`RETURNED` record ID is blocked (`✖ You can only return your own active borrow records.`)
   * [ ] Rejects return date before `borrow_date`
   * [ ] Blank return date defaults to **today**; invalid date format re-prompts
-  * [ ] Status updates to `RETURNED`, `return_date` is saved, `available_copies` increments by `1`, and `RETURNED` (`+1`) logs to `inventory_logs`
+  * [ ] Status updates to `RETURNED`, `return_date` is saved, `available_copies` increments by `1`, and `RETURNED` (`+1`) is inserted into `inventory_logs`
 * [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
 
 ## 4. Admin (Librarian) Dashboard (`App.java`)
 
-* [ ] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Active Borrows: 3`, `Active Users: 4`)
-* [ ] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu properly
+* [ ] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Stock Available: 183/186`, `Active Borrows: 3`, `Overdue Borrows: 0` when tested before `2026-12-30`, `Active Users: 4` including `ADMIN`)
+* [ ] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu and returns straight to the dashboard on `0. Back`
 * [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
 
 ### 4.1 Books Management (`BookView.java` / `BookServiceImpl.java`)
 
-* [ ] `1. Add Book` — selects active author & category (supports keyword filter / `'all'` / `0` to cancel), rejects blank title or > **150** chars, rejects `totalCopies < 1`, rejects duplicate `(title, author_id)` (`uq_books_title_author`), creates book & logs `ADDED` initial stock
+* [ ] `1. Add Book` — selects active author & category (supports keyword filter / `'all'` / `0` to cancel), rejects blank title or > **150** chars, rejects `totalCopies < 1`, rejects duplicate `(title, author_id)` (`uq_books_title_author`), creates book & inserts `ADDED` initial stock log
 * [ ] `2. View All Active Books` — displays all non-archived books with `AVAIL`, `TOTAL`, `STATUS`, `CREATED`, and `Total`
 * [ ] `3. View All Archived Books` — displays archived books (or empty message)
 * [ ] `4. Search Books` — rejects blank keyword; filters active books by title, author, or category
 * [ ] `5. Find Book by ID` — displays matching book or `✖ Book not found.`
-* [ ] `6. Update Book` — keeps current title/copies when left blank; allows changing author/category via `(y/n)`; blocks reducing `total_copies` below currently borrowed count; logs `ADDED`/`LOST` delta if total copies change
-* [ ] `7. Adjust Stock` — rejects `0` change; rejects removing more than `available_copies`; logs `ADDED`/`LOST` with optional remarks (truncated to **255** chars)
+* [ ] `6. Update Book` — keeps current title/copies when left blank; allows changing author/category via `(y/n)`; blocks reducing `total_copies` below currently borrowed count; inserts `ADDED`/`LOST` delta log if total copies change
+* [ ] `7. Adjust Stock` — rejects `0` change; rejects removing more than `available_copies`; inserts `ADDED`/`LOST` log with optional remarks (truncated to **255** chars)
 * [ ] `8. Archive Book` — archives selected active book
 * [ ] `9. Restore Book` — restores selected archived book
 * [ ] `10. Delete Book` — asks `(y/n)` confirmation; `n` cancels; deleting book with borrow records or inventory logs triggers FK (`1451`) guard
@@ -129,30 +132,30 @@
 
 ### 4.4 Users Management (`UserView.java` / `UserServiceImpl.java`)
 
-* [ ] `1. Add User` — validates name (max 100), email format & uniqueness (max 100), password (min 8 chars), role (`ADMIN`/`USER`, blank defaults to `USER`)
+* [ ] `1. Add User` — validates name (max 100), email format & uniqueness (max 100), password (min 8 chars), role (`ADMIN`/`USER`, blank defaults to `USER`, invalid role rejected)
 * [ ] `2. View All Active Users` — displays active users with `ROLE`, `STATUS`, `CREATED`, and `Total`
 * [ ] `3. View All Archived Users` — displays archived users
 * [ ] `4. Search Users` — rejects blank keyword; filters active users by name or email
 * [ ] `5. Find User by ID` — displays user details or `✖ User not found.`
 * [ ] `6. Find User by Email` — finds user by email (case-insensitive) or shows `✖ User not found.`
-* [ ] `7. Update User` — Enter keeps current name/email/role; blank password keeps existing BCrypt hash; non-blank password requires min **8** chars
+* [ ] `7. Update User` — Enter keeps current name/email/role; blank password keeps existing BCrypt hash; non-blank password requires min **8** chars *(note: editing the seeded `admin` account fails `EMAIL_REGEX` unless its email is changed to a valid format)*
 * [ ] `8. Archive User` — archives selected active user
 * [ ] `9. Restore User` — restores selected archived user
 * [ ] `10. Delete User` — asks `(y/n)` confirmation; `n` cancels; deleting user with borrow records triggers FK (`1451`) guard
 * [ ] **Anti-lockout guard** — blocks archiving, deleting, or demoting the last active `ADMIN`
-* [ ] **Self-deactivation / role-change logout** — modifying, archiving, or demoting the currently signed-in `ADMIN` triggers `⚠ Your account was changed or deactivated. Logging out...`
+* [ ] **Self-deactivation / role-change logout** — *(create a second active `ADMIN` first)* archiving, deleting, or demoting the currently signed-in `ADMIN` triggers `⚠ Your account was changed or deactivated. Logging out...` upon exiting via `0. Back`
 * [ ] `0. Back` — returns to Admin Dashboard
 
 ### 4.5 Borrow Records Management (`BorrowRecordView.java` / `BorrowRecordServiceImpl.java`)
 
-* [ ] `1. Issue Book to Borrower` — selects active `USER` borrower and available book; defaults due date to `+7 days`; rejects past due date; updates stock & logs `BORROWED` (`-1`)
-* [ ] `2. Process Book Return` — selects active borrow record; defaults return date to today; rejects return date before `borrow_date`; restores stock & logs `RETURNED` (`+1`)
+* [ ] `1. Issue Book to Borrower` — selects active `USER` borrower and available book; defaults due date to `+7 days`; rejects past due date; updates stock & inserts `BORROWED` (`-1`) log
+* [ ] `2. Process Book Return` — selects active borrow record; defaults return date to today; rejects return date before `borrow_date`; restores stock & inserts `RETURNED` (`+1`) log
 * [ ] `3. View Active Borrows` — displays unreturned records (`BORROWED` / `OVERDUE`)
-* [ ] `4. View Overdue Borrows` — displays past-due unreturned records flagged as `OVERDUE`
+* [ ] `4. View Overdue Borrows` — displays past-due unreturned records flagged as `OVERDUE` *(test after moving a due date before today via option `8`)*
 * [ ] `5. View All Borrow Records` — displays active, overdue, and returned records
 * [ ] `6. Search Borrow Records` — rejects blank keyword; filters by borrower, email, book title, or effective status
 * [ ] `7. Find Record by ID` — displays record details or `✖ Borrow record not found.`
-* [ ] `8. Update Due Date` — selects active record; Enter keeps current due date; rejects date before `borrow_date`; updates status to `OVERDUE` if new due date is in the past
+* [ ] `8. Update Due Date` — selects active record; Enter keeps current due date; rejects date before `borrow_date`; sets status to `OVERDUE` when past due and back to `BORROWED` when moved to today or later
 * [ ] `9. Delete Returned Record` — lists only `RETURNED` records; asks `(y/n)` confirmation; `n` cancels
 * [ ] `0. Back` — returns to Admin Dashboard
 
@@ -164,13 +167,14 @@
 * [ ] Confirm **no Add, Update, or Delete options** exist in `INVENTORY LOGS MENU`
 * [ ] `0. Back` — returns to Admin Dashboard
 
-## 5. Data Integrity, Security & Console UI
+## 5. Data Integrity, Security, UI & Documentation
 
 * [ ] All accounts in `users` store **BCrypt hashes** (`$2a$10$...`), never plain text
 * [ ] Stock integrity: `available_copies >= 0` and `available_copies <= total_copies` in phpMyAdmin
 * [ ] Active and overdue loans store `return_date` as `NULL` in phpMyAdmin and display `N/A` in CLI
 * [ ] Long titles, names, bios, emails, categories, and remarks truncate cleanly with `...` and borders align
-* [ ] Book ID `11` (`El Filibusterismo`) spelling is accurate in `books` *(note: seeded log ID `14` remarks still says `"El Filibustrerimo"`)*
+* [ ] Book ID `11` (`El Filibusterismo`) spelling is accurate in `books` *(raw dump log ID `14` still reads `"El Filibustrerimo"`, row `#17` for *Atomic Habits* is missing, and row `#18` is an unmatched `RETURNED` `+3` for Book `7` with `NULL` remarks unless patched)*
+* [ ] `README.md` renders cleanly on GitHub (no literal `\` escapes, no duplicate headings, and working links to `library_use_case_diagram.png`, `library_inventory_db_erd.png`, `role_based_flowchart.png`, and `TEST_CHECKLIST.md`)
 
 ## 6. Notes / Bugs Found
 
