@@ -189,4 +189,4 @@
 | :--- | :--- | :--- | :--- |
 | Lyzza Soto | 2026-12-29 | Pass | No Issues Found |
 | Daniela Valdez | 2026-12-29 | Pass | No Issues Found |
-| Ethel Jan Estaris | *YYYY-MM-DD* | Pending | |
+| Ethel Jan Estaris | *YYYY-MM-DD* | Pass | No Issues Found |
