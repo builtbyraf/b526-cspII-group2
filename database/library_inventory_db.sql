@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 28, 2026 at 03:35 PM
+-- Generation Time: Dec 29, 2026 at 03:47 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -127,13 +127,14 @@ INSERT INTO `books` (`id`, `title`, `author_id`, `category_id`, `total_copies`, 
 (36, 'Cabinet of Curiosities', 2, 4, 3, 3, 0, '2026-12-23 15:59:38'),
 (37, 'Culture and History', 12, 4, 4, 4, 0, '2026-12-23 15:59:38'),
 (38, 'Mass', 13, 6, 4, 4, 0, '2026-12-23 15:59:38'),
-(39, 'Clean Agile', 6, 3, 4, 4, 0, '2026-12-23 15:59:38'),
+(39, 'Clean Agile', 6, 3, 4, 3, 0, '2026-12-23 15:59:38'),
 (40, 'Harry Potter and the Half-Blood Prince', 3, 1, 4, 4, 0, '2026-12-23 15:59:38'),
 (41, 'Harry Potter and the Deathly Hallows', 3, 1, 5, 5, 0, '2026-12-23 15:59:38'),
 (42, 'Homage to Catalonia', 4, 4, 3, 3, 0, '2026-12-23 15:59:38'),
 (43, 'The Two Towers', 18, 1, 4, 4, 0, '2026-12-23 15:59:38'),
 (44, 'Children of Dune', 17, 1, 3, 3, 0, '2026-12-23 15:59:38'),
-(45, 'Emma', 20, 6, 4, 4, 0, '2026-12-23 15:59:38');
+(45, 'Emma', 20, 6, 0, 0, 0, '2026-12-23 15:59:38'),
+(46, 'Sample Book', 1, 5, 5, 5, 0, '2026-12-29 03:05:50');
 
 -- --------------------------------------------------------
 
@@ -157,9 +158,13 @@ CREATE TABLE `borrow_records` (
 
 INSERT INTO `borrow_records` (`id`, `user_id`, `book_id`, `borrow_date`, `due_date`, `return_date`, `status`) VALUES
 (1, 2, 8, '2026-12-23', '2026-12-30', '2026-12-23', 'RETURNED'),
-(2, 2, 5, '2026-12-23', '2026-12-30', NULL, 'BORROWED'),
+(2, 2, 5, '2026-12-23', '2027-01-08', NULL, 'BORROWED'),
 (3, 3, 6, '2026-12-23', '2026-12-30', NULL, 'BORROWED'),
-(4, 4, 10, '2026-12-23', '2026-12-30', NULL, 'BORROWED');
+(4, 4, 10, '2026-12-23', '2026-12-30', NULL, 'BORROWED'),
+(5, 3, 39, '2026-12-29', '2027-01-05', NULL, 'BORROWED'),
+(6, 2, 31, '2026-12-29', '2027-01-07', '2026-12-29', 'RETURNED'),
+(7, 5, 19, '2026-12-29', '2027-01-07', '2026-12-29', 'RETURNED'),
+(8, 5, 32, '2026-12-29', '2027-01-05', '2026-12-29', 'RETURNED');
 
 -- --------------------------------------------------------
 
@@ -269,7 +274,16 @@ INSERT INTO `inventory_logs` (`id`, `book_id`, `action`, `quantity_change`, `rem
 (56, 42, 'ADDED', 3, 'Initial stock for \"Homage to Catalonia\"', '2026-12-23 15:59:38'),
 (57, 43, 'ADDED', 4, 'Initial stock for \"The Two Towers\"', '2026-12-23 15:59:38'),
 (58, 44, 'ADDED', 3, 'Initial stock for \"Children of Dune\"', '2026-12-23 15:59:38'),
-(59, 45, 'ADDED', 4, 'Initial stock for \"Emma\"', '2026-12-23 15:59:38');
+(59, 45, 'ADDED', 4, 'Initial stock for \"Emma\"', '2026-12-23 15:59:38'),
+(60, 39, 'BORROWED', -1, 'Borrowed by Jhim Deiniel Manalo (Record #5)', '2026-12-29 01:36:08'),
+(61, 45, 'LOST', -4, 'Manual stock adjustment for \"Emma\"', '2026-12-29 01:42:53'),
+(62, 31, 'BORROWED', -1, 'Borrowed by John Rafael Lirio (Record #6)', '2026-12-29 01:46:29'),
+(63, 31, 'RETURNED', 1, 'Returned by John Rafael Lirio (Record #6)', '2026-12-29 01:47:39'),
+(64, 19, 'BORROWED', -1, 'Borrowed by Demo (Record #7)', '2026-12-29 03:03:03'),
+(65, 19, 'RETURNED', 1, 'Returned by Demo (Record #7)', '2026-12-29 03:04:08'),
+(66, 46, 'ADDED', 5, 'Initial stock for \"Sample Book\"', '2026-12-29 03:05:50'),
+(67, 32, 'BORROWED', -1, 'Borrowed by Demo (Record #8)', '2026-12-29 03:10:18'),
+(68, 32, 'RETURNED', 1, 'Returned by Demo (Record #8)', '2026-12-29 03:10:42');
 
 -- --------------------------------------------------------
 
@@ -295,7 +309,8 @@ INSERT INTO `users` (`id`, `full_name`, `email`, `password_hash`, `role`, `is_ar
 (1, 'Admin', 'admin', '$2a$10$sAGSHME3af3pWSN3HUQtA.zgxZgRcrTgN0q9x76AThWZ10j93NnV6', 'ADMIN', 0, '2026-12-23 03:57:46'),
 (2, 'John Rafael Lirio', 'rafael.lirio@library.local', '$2a$10$jQnh2kxc1gvcPAyEbVID2O4NirlXiOuQN6Jo5d8naBI4oyYC3l4bK', 'USER', 0, '2026-12-23 03:58:20'),
 (3, 'Jhim Deiniel Manalo', 'jhim@example.com', '$2a$10$Zz6ygUj2HYDtCC6y9gBL0uyTyXfx/Scu1z3kWpkgLbO6RLMhyrhRy', 'USER', 0, '2026-12-23 03:59:07'),
-(4, 'Daniela Valdez', 'daniela@gmail.com', '$2a$10$FwfT9Ser0KPc049WF18wku6aouvujr4vUoNUO5p6FjqXYwRN8ggpm', 'USER', 0, '2026-12-23 03:59:53');
+(4, 'Daniela Valdez', 'daniela@gmail.com', '$2a$10$FwfT9Ser0KPc049WF18wku6aouvujr4vUoNUO5p6FjqXYwRN8ggpm', 'USER', 0, '2026-12-23 03:59:53'),
+(5, 'Demo', 'demo@gmail.com', '$2a$10$eUfdj1YRZhZMNg6nQ55x1OIjWpxaQfk9cqujw9rcia6Pof8cJgoYa', 'USER', 0, '2026-12-29 02:28:01');
 
 --
 -- Indexes for dumped tables
