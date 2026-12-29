@@ -8,7 +8,7 @@
 **QA & Documentation Team:** Lyzza Soto, Daniela Valdez, Ethel Jan Estaris  
 **Database:** `library_inventory_db` (`localhost:3306`, user `root`, empty password)  
 **Build / Commit:** `main`  
-**Date Tested:** `YYYY-MM-DD`
+**Date Tested:** `2026-12-29`
 
 ### Status Legend
 
