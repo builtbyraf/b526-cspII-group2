@@ -18,76 +18,76 @@
 
 ## 1. Startup, Build, Clean Import & Database Connection
 
-* [ ] `mvn compile` succeeds cleanly on Java 17 with zero compilation errors
-* [ ] Re-importing `database/library_inventory_db.sql` into a fresh database in phpMyAdmin succeeds with zero SQL errors
-* [ ] All 6 tables exist with exact seeded counts:
-  * [ ] `authors`: **26** active rows (IDs `1–10`, `12–27`)
-  * [ ] `books`: **45** active rows (IDs `1–45`, `183/186` copies available)
-  * [ ] `categories`: **18** rows (**17** active, **1** archived: ID `7` `Reference`)
-  * [ ] `borrow_records`: **4** rows (**1** `RETURNED` ID `1`, **3** active `BORROWED` IDs `2–4`, due `2026-12-30`)
-  * [ ] `inventory_logs`: **51** rows in raw dump (IDs `1–16`, `18–42`, `50–59`) — *or **52** rows (`1–42`, `50–59`) if patch row `#17` is added; **51** rows (`1–17`, `19–42`, `50–59`) if row `#18` is also deleted*
-  * [ ] `users`: **4** active rows (1 `ADMIN`: `admin`, 3 `USER`: `rafael.lirio@library.local`, `jhim@example.com`, `daniela@gmail.com`)
-* [ ] `CHECK` constraints are present and enforced if the SQL patch was applied (negative stock, invalid role/status, or mismatched log sign rejected with MariaDB error `4025`)
-* [ ] `DatabaseConfig.java` connects to `jdbc:mysql://localhost:3306/library_inventory_db` with `root` / `""`
-* [ ] Launches cleanly to the `LIBRARY INVENTORY SYSTEM` Auth Menu when MySQL is running
-* [ ] Prints `✖ Database connection failed:` and exits cleanly when MySQL is stopped
+* [x] `mvn compile` succeeds cleanly on Java 17 with zero compilation errors
+* [x] Re-importing `database/library_inventory_db.sql` into a fresh database in phpMyAdmin succeeds with zero SQL errors
+* [x] All 6 tables exist with exact seeded counts:
+  * [x] `authors`: **26** active rows (IDs `1–10`, `12–27`)
+  * [x] `books`: **45** active rows (IDs `1–45`, `183/186` copies available)
+  * [x] `categories`: **18** rows (**17** active, **1** archived: ID `7` `Reference`)
+  * [x] `borrow_records`: **4** rows (**1** `RETURNED` ID `1`, **3** active `BORROWED` IDs `2–4`, due `2026-12-30`)
+  * [x] `inventory_logs`: **51** rows in raw dump (IDs `1–16`, `18–42`, `50–59`) — *or **52** rows (`1–42`, `50–59`) if patch row `#17` is added; **51** rows (`1–17`, `19–42`, `50–59`) if row `#18` is also deleted*
+  * [x] `users`: **4** active rows (1 `ADMIN`: `admin`, 3 `USER`: `rafael.lirio@library.local`, `jhim@example.com`, `daniela@gmail.com`)
+* [x] `CHECK` constraints are present and enforced if the SQL patch was applied (negative stock, invalid role/status, or mismatched log sign rejected with MariaDB error `4025`)
+* [x] `DatabaseConfig.java` connects to `jdbc:mysql://localhost:3306/library_inventory_db` with `root` / `""`
+* [x] Launches cleanly to the `LIBRARY INVENTORY SYSTEM` Auth Menu when MySQL is running
+* [x] Prints `✖ Database connection failed:` and exits cleanly when MySQL is stopped
 
 ## 2. Authentication & Self-Registration (`App.java` / `UserServiceImpl.java`)
 
-* [ ] `1. Login` with valid `ADMIN` account (`admin`) auto-displays `SUMMARY DASHBOARD` and opens `ADMIN (LIBRARIAN) DASHBOARD`
-* [ ] `1. Login` with valid `USER` account opens `USER (BORROWER) DASHBOARD`
-* [ ] Email login is case-insensitive and trims leading/trailing spaces
-* [ ] Blank email or password prints `Validation Error: Email and password are required.` and does **not** consume a login attempt
-* [ ] Invalid credentials show remaining attempts (`2 attempts remaining`, then `1 attempt remaining`)
-* [ ] Invalid/corrupted BCrypt hash prints `Login Error: Account password hash is invalid. Please update it in Users Management.` and counts as a failed attempt
-* [ ] 3 failed attempts print `✖ Too many failed login attempts. Please try again later.` and return to the Auth Menu
-* [ ] Archived / inactive account cannot log in
-* [ ] `2. Register` validates:
-  * [ ] Full name required, max **100** chars
-  * [ ] Email valid format (`EMAIL_REGEX`), max **100** chars
-  * [ ] Duplicate active email prints `Validation Error: Email already exists.`
-  * [ ] Duplicate archived email prints `Validation Error: Email already exists in archived users. Restore them instead.`
-  * [ ] Password min **8** chars (trimmed)
-* [ ] `2. Register` assigns the `USER` role automatically, hashes password with BCrypt, prints `✔ Account registered. You can now log in.`, pauses, and returns to the Auth Menu (failed registration also pauses and returns to the Auth Menu)
-* [ ] Invalid menu numbers or non-numeric input show an error without crashing
-* [ ] `0. Exit` prints `Goodbye!` and closes cleanly
+* [x] `1. Login` with valid `ADMIN` account (`admin`) auto-displays `SUMMARY DASHBOARD` and opens `ADMIN (LIBRARIAN) DASHBOARD`
+* [x] `1. Login` with valid `USER` account opens `USER (BORROWER) DASHBOARD`
+* [x] Email login is case-insensitive and trims leading/trailing spaces
+* [x] Blank email or password prints `Validation Error: Email and password are required.` and does **not** consume a login attempt
+* [x] Invalid credentials show remaining attempts (`2 attempts remaining`, then `1 attempt remaining`)
+* [x] Invalid/corrupted BCrypt hash prints `Login Error: Account password hash is invalid. Please update it in Users Management.` and counts as a failed attempt
+* [x] 3 failed attempts print `✖ Too many failed login attempts. Please try again later.` and return to the Auth Menu
+* [x] Archived / inactive account cannot log in
+* [x] `2. Register` validates:
+  * [x] Full name required, max **100** chars
+  * [x] Email valid format (`EMAIL_REGEX`), max **100** chars
+  * [x] Duplicate active email prints `Validation Error: Email already exists.`
+  * [x] Duplicate archived email prints `Validation Error: Email already exists in archived users. Restore them instead.`
+  * [x] Password min **8** chars (trimmed)
+* [x] `2. Register` assigns the `USER` role automatically, hashes password with BCrypt, prints `✔ Account registered. You can now log in.`, pauses, and returns to the Auth Menu (failed registration also pauses and returns to the Auth Menu)
+* [x] Invalid menu numbers or non-numeric input show an error without crashing
+* [x] `0. Exit` prints `Goodbye!` and closes cleanly
 
 ## 3. User (Borrower) Dashboard (`App.java` / `BorrowRecordServiceImpl.java`)
 
-* [ ] **1. Browse Catalog**
-  * [ ] `1. View Active Books` displays all 45 active books with aligned columns
-  * [ ] `2. View Available Books` excludes archived books and books with `AVAIL = 0`
-  * [ ] `3. View Book Details & Stock` shows `AVAILABLE` / `UNAVAILABLE` accurately
-  * [ ] Entering `0` cancels; negative ID, missing/archived ID, or non-numeric input shows an error
-  * [ ] `0. Back` returns straight to the User Dashboard (no extra pause)
-* [ ] **2. Search / View Book Details**
-  * [ ] Keyword search filters active books by title, author, or category; blank keyword skips search silently
-  * [ ] Blank or `0` skips ID inspection; valid ID displays book details & stock
-  * [ ] Negative ID or non-numeric input shows an error
-* [ ] **3. Borrow a Book**
-  * [ ] Displays only available active books; entering `0` cancels; negative ID shows an error
-  * [ ] Rejects archived books and books with `0` available copies
-  * [ ] Rejects due date before today (`Validation Error: Due date cannot be before today`)
-  * [ ] Blank due date defaults to **+7 days**; invalid date format re-prompts (`YYYY-MM-DD`)
-  * [ ] `available_copies` decrements by `1` in both CLI and phpMyAdmin, `return_date` is `NULL`, and `BORROWED` (`-1`) is inserted into `inventory_logs`
-* [ ] **4. View Currently Borrowed & Due**
-  * [ ] Shows only the signed-in user's unreturned records (`BORROWED` / `OVERDUE`)
-  * [ ] Past-due unreturned records display as `OVERDUE` (display-only until `Update Due Date` persists it)
-* [ ] **5. View My Borrow History**
-  * [ ] Shows both active and `RETURNED` records belonging only to the signed-in user
-* [ ] **6. Return a Borrowed Book**
-  * [ ] If the user has no active borrows, displays `No borrow records found.` and returns without prompting for an ID
-  * [ ] Entering `0` cancels; negative ID shows an error
-  * [ ] When the user has active borrows, entering another user's record ID or an already-`RETURNED` record ID is blocked (`✖ You can only return your own active borrow records.`)
-  * [ ] Rejects return date before `borrow_date`
-  * [ ] Blank return date defaults to **today**; invalid date format re-prompts
-  * [ ] Status updates to `RETURNED`, `return_date` is saved, `available_copies` increments by `1`, and `RETURNED` (`+1`) is inserted into `inventory_logs`
-* [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
+* [x] **1. Browse Catalog**
+  * [x] `1. View Active Books` displays all 45 active books with aligned columns
+  * [x] `2. View Available Books` excludes archived books and books with `AVAIL = 0`
+  * [x] `3. View Book Details & Stock` shows `AVAILABLE` / `UNAVAILABLE` accurately
+  * [x] Entering `0` cancels; negative ID, missing/archived ID, or non-numeric input shows an error
+  * [x] `0. Back` returns straight to the User Dashboard (no extra pause)
+* [x] **2. Search / View Book Details**
+  * [x] Keyword search filters active books by title, author, or category; blank keyword skips search silently
+  * [x] Blank or `0` skips ID inspection; valid ID displays book details & stock
+  * [x] Negative ID or non-numeric input shows an error
+* [x] **3. Borrow a Book**
+  * [x] Displays only available active books; entering `0` cancels; negative ID shows an error
+  * [x] Rejects archived books and books with `0` available copies
+  * [x] Rejects due date before today (`Validation Error: Due date cannot be before today`)
+  * [x] Blank due date defaults to **+7 days**; invalid date format re-prompts (`YYYY-MM-DD`)
+  * [x] `available_copies` decrements by `1` in both CLI and phpMyAdmin, `return_date` is `NULL`, and `BORROWED` (`-1`) is inserted into `inventory_logs`
+* [x] **4. View Currently Borrowed & Due**
+  * [x] Shows only the signed-in user's unreturned records (`BORROWED` / `OVERDUE`)
+  * [x] Past-due unreturned records display as `OVERDUE` (display-only until `Update Due Date` persists it)
+* [x] **5. View My Borrow History**
+  * [x] Shows both active and `RETURNED` records belonging only to the signed-in user
+* [x] **6. Return a Borrowed Book**
+  * [x] If the user has no active borrows, displays `No borrow records found.` and returns without prompting for an ID
+  * [x] Entering `0` cancels; negative ID shows an error
+  * [x] When the user has active borrows, entering another user's record ID or an already-`RETURNED` record ID is blocked (`✖ You can only return your own active borrow records.`)
+  * [x] Rejects return date before `borrow_date`
+  * [x] Blank return date defaults to **today**; invalid date format re-prompts
+  * [x] Status updates to `RETURNED`, `return_date` is saved, `available_copies` increments by `1`, and `RETURNED` (`+1`) is inserted into `inventory_logs`
+* [x] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
 
 ## 4. Admin (Librarian) Dashboard (`App.java`)
 
-* [ ] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Stock Available: 183/186`, `Active Borrows: 3`, `Overdue Borrows: 0` when tested before `2026-12-30`, `Active Users: 4` including `ADMIN`)
-* [ ] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu and returns straight to the dashboard on `0. Back`
+* [] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Stock Available: 183/186`, `Active Borrows: 3`, `Overdue Borrows: 0` when tested before `2026-12-30`, `Active Users: 4` including `ADMIN`)
+* [] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu and returns straight to the dashboard on `0. Back`
 * [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
 
 ### 4.1 Books Management (`BookView.java` / `BookServiceImpl.java`)
@@ -187,6 +187,6 @@
 
 | Tester | Date Tested | Result (Pass / Issues Found) | Notes |
 | :--- | :--- | :--- | :--- |
-| Lyzza Soto | *YYYY-MM-DD* | Pending | |
+| Lyzza Soto | 2026-12-29 | Pass | No Issues Found |
 | Daniela Valdez | *YYYY-MM-DD* | Pending | |
 | Ethel Jan Estaris | *YYYY-MM-DD* | Pending | |
