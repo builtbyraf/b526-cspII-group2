@@ -21,6 +21,8 @@ mvn compile
 - **Use Case Diagram:** [`docs/library_use_case_diagram.png`](docs/library_use_case_diagram.png)
 - **Entity-Relationship Diagram:** [`docs/library_inventory_db_erd.png`](docs/library_inventory_db_erd.png)
 - **Manual QA Checklist:** [`docs/TEST_CHECKLIST.md`](docs/TEST_CHECKLIST.md)
+- * **Presentation Slides (PDF):** [`docs/[GRP2]Library_Book_Inventory_and_Borrowing_System_Presentation.pdf`](docs/%5BGRP2%5DLibrary_Book_Inventory_and_Borrowing_System_Presentation.pdf)
+* **Presentation Slides (Editable PPTX):** [`docs/[GRP2]Library_Book_Inventory_and_Borrowing_System_Presentation.pptx`](docs/%5BGRP2%5DLibrary_Book_Inventory_and_Borrowing_System_Presentation.pptx)
 
 ## Features & Role Access
 
