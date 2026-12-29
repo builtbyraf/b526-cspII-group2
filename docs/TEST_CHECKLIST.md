@@ -86,95 +86,95 @@
 
 ## 4. Admin (Librarian) Dashboard (`App.java`)
 
-* [] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Stock Available: 183/186`, `Active Borrows: 3`, `Overdue Borrows: 0` when tested before `2026-12-30`, `Active Users: 4` including `ADMIN`)
-* [] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu and returns straight to the dashboard on `0. Back`
-* [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
+- [x] **7. View Summary Dashboard** — auto-displays on login, refreshes via `7`, and seeded counts match phpMyAdmin (`Active Books: 45`, `Stock Available: 183/186`, `Active Borrows: 3`, `Overdue Borrows: 0` when tested before `2026-12-30`, `Active Users: 4` including `ADMIN`)
+- [ ] **8. Browse Catalog & Book Details** — opens the shared `BROWSE CATALOG` submenu and returns straight to the dashboard on `0. Back`
+- [ ] **0. Logout** — prints `✔ Logging out...` and returns to the Auth Menu
 
 ### 4.1 Books Management (`BookView.java` / `BookServiceImpl.java`)
 
-* [ ] `1. Add Book` — selects active author & category (supports keyword filter / `'all'` / `0` to cancel), rejects blank title or > **150** chars, rejects `totalCopies < 1`, rejects duplicate `(title, author_id)` (`uq_books_title_author`), creates book & inserts `ADDED` initial stock log
-* [ ] `2. View All Active Books` — displays all non-archived books with `AVAIL`, `TOTAL`, `STATUS`, `CREATED`, and `Total`
-* [ ] `3. View All Archived Books` — displays archived books (or empty message)
-* [ ] `4. Search Books` — rejects blank keyword; filters active books by title, author, or category
-* [ ] `5. Find Book by ID` — displays matching book or `✖ Book not found.`
-* [ ] `6. Update Book` — keeps current title/copies when left blank; allows changing author/category via `(y/n)`; blocks reducing `total_copies` below currently borrowed count; inserts `ADDED`/`LOST` delta log if total copies change
-* [ ] `7. Adjust Stock` — rejects `0` change; rejects removing more than `available_copies`; inserts `ADDED`/`LOST` log with optional remarks (truncated to **255** chars)
-* [ ] `8. Archive Book` — archives selected active book
-* [ ] `9. Restore Book` — restores selected archived book
-* [ ] `10. Delete Book` — asks `(y/n)` confirmation; `n` cancels; deleting book with borrow records or inventory logs triggers FK (`1451`) guard
-* [ ] `0. Back` — returns to Admin Dashboard
+- [ ] `1. Add Book` — selects active author & category (supports keyword filter / `'all'` / `0` to cancel), rejects blank title or > **150** chars, rejects `totalCopies < 1`, rejects duplicate `(title, author_id)` (`uq_books_title_author`), creates book & inserts `ADDED` initial stock log
+- [x] `2. View All Active Books` — displays all non-archived books with `AVAIL`, `TOTAL`, `STATUS`, `CREATED`, and `Total`
+- [ ] `3. View All Archived Books` — displays archived books (or empty message)
+- [ ] `4. Search Books` — rejects blank keyword; filters active books by title, author, or category
+- [ ] `5. Find Book by ID` — displays matching book or `✖ Book not found.`
+- [ ] `6. Update Book` — keeps current title/copies when left blank; allows changing author/category via `(y/n)`; blocks reducing `total_copies` below currently borrowed count; inserts `ADDED`/`LOST` delta log if total copies change
+- [x] `7. Adjust Stock` — rejects `0` change; rejects removing more than `available_copies`; inserts `ADDED`/`LOST` log with optional remarks (truncated to **255** chars)
+- [ ] `8. Archive Book` — archives selected active book
+- [ ] `9. Restore Book` — restores selected archived book
+- [ ] `10. Delete Book` — asks `(y/n)` confirmation; `n` cancels; deleting book with borrow records or inventory logs triggers FK (`1451`) guard
+- [x] `0. Back` — returns to Admin Dashboard
 
 ### 4.2 Authors Management (`AuthorView.java` / `AuthorServiceImpl.java`)
 
-* [ ] `1. Add Author` — rejects blank name or > **100** chars, bio > **1000** chars, or duplicate active/archived author name (case-insensitive)
-* [ ] `2. View All Active Authors` — displays active authors with `NAME`, `BIO`, `STATUS`, `CREATED`, and `Total`
-* [ ] `3. View All Archived Authors` — displays archived authors
-* [ ] `4. Search Authors` — rejects blank keyword; filters active authors by name or bio
-* [ ] `5. Find Author by ID` — displays author details or `✖ Author not found.`
-* [ ] `6. Update Author` — Enter keeps current name/bio; entering `-` clears bio to `NULL` (`N/A`); blocks duplicate name
-* [ ] `7. Archive Author` — archives selected active author (supports keyword filter / `'all'` / `0` to cancel)
-* [ ] `8. Restore Author` — restores selected archived author
-* [ ] `9. Delete Author` — asks `(y/n)` confirmation; `n` cancels; deleting author linked to books triggers FK (`1451`) guard
-* [ ] `0. Back` — returns to Admin Dashboard
+- [ ] `1. Add Author` — rejects blank name or > **100** chars, bio > **1000** chars, or duplicate active/archived author name (case-insensitive)
+- [x] `2. View All Active Authors` — displays active authors with `NAME`, `BIO`, `STATUS`, `CREATED`, and `Total`
+- [ ] `3. View All Archived Authors` — displays archived authors
+- [ ] `4. Search Authors` — rejects blank keyword; filters active authors by name or bio
+- [ ] `5. Find Author by ID` — displays author details or `✖ Author not found.`
+- [ ] `6. Update Author` — Enter keeps current name/bio; entering `-` clears bio to `NULL` (`N/A`); blocks duplicate name
+- [ ] `7. Archive Author` — archives selected active author (supports keyword filter / `'all'` / `0` to cancel)
+- [ ] `8. Restore Author` — restores selected archived author
+- [ ] `9. Delete Author` — asks `(y/n)` confirmation; `n` cancels; deleting author linked to books triggers FK (`1451`) guard
+- [x] `0. Back` — returns to Admin Dashboard
 
 ### 4.3 Categories Management (`CategoryView.java` / `CategoryServiceImpl.java`)
 
-* [ ] `1. Add Category` — rejects blank name, > **50** chars, or duplicate active/archived name (`UNIQUE`)
-* [ ] `2. View All Active Categories` — displays 17 active categories with `STATUS`, `CREATED`, and `Total`
-* [ ] `3. View All Archived Categories` — displays archived category `Reference` (ID `7`)
-* [ ] `4. Search Categories` — rejects blank keyword; filters active categories by name
-* [ ] `5. Find Category by ID` — displays category details or `✖ Category not found.`
-* [ ] `6. Update Category` — Enter keeps current name; rejects duplicate name
-* [ ] `7. Archive Category` — archives selected active category
-* [ ] `8. Restore Category` — restores `Reference` (ID `7`), then test re-archiving it
-* [ ] `9. Delete Category` — asks `(y/n)` confirmation; `n` cancels; deleting category linked to books triggers FK (`1451`) guard
-* [ ] `0. Back` — returns to Admin Dashboard
+- [ ] `1. Add Category` — rejects blank name, > **50** chars, or duplicate active/archived name (`UNIQUE`)
+- [x] `2. View All Active Categories` — displays 17 active categories with `STATUS`, `CREATED`, and `Total`
+- [ ] `3. View All Archived Categories` — displays archived category `Reference` (ID `7`)
+- [ ] `4. Search Categories` — rejects blank keyword; filters active categories by name
+- [ ] `5. Find Category by ID` — displays category details or `✖ Category not found.`
+- [ ] `6. Update Category` — Enter keeps current name; rejects duplicate name
+- [ ] `7. Archive Category` — archives selected active category
+- [ ] `8. Restore Category` — restores `Reference` (ID `7`), then test re-archiving it
+- [ ] `9. Delete Category` — asks `(y/n)` confirmation; `n` cancels; deleting category linked to books triggers FK (`1451`) guard
+- [x] `0. Back` — returns to Admin Dashboard
 
 ### 4.4 Users Management (`UserView.java` / `UserServiceImpl.java`)
 
-* [ ] `1. Add User` — validates name (max 100), email format & uniqueness (max 100), password (min 8 chars), role (`ADMIN`/`USER`, blank defaults to `USER`, invalid role rejected)
-* [ ] `2. View All Active Users` — displays active users with `ROLE`, `STATUS`, `CREATED`, and `Total`
-* [ ] `3. View All Archived Users` — displays archived users
-* [ ] `4. Search Users` — rejects blank keyword; filters active users by name or email
-* [ ] `5. Find User by ID` — displays user details or `✖ User not found.`
-* [ ] `6. Find User by Email` — finds user by email (case-insensitive) or shows `✖ User not found.`
-* [ ] `7. Update User` — Enter keeps current name/email/role; blank password keeps existing BCrypt hash; non-blank password requires min **8** chars *(note: editing the seeded `admin` account fails `EMAIL_REGEX` unless its email is changed to a valid format)*
-* [ ] `8. Archive User` — archives selected active user
-* [ ] `9. Restore User` — restores selected archived user
-* [ ] `10. Delete User` — asks `(y/n)` confirmation; `n` cancels; deleting user with borrow records triggers FK (`1451`) guard
-* [ ] **Anti-lockout guard** — blocks archiving, deleting, or demoting the last active `ADMIN`
-* [ ] **Self-deactivation / role-change logout** — *(create a second active `ADMIN` first)* archiving, deleting, or demoting the currently signed-in `ADMIN` triggers `⚠ Your account was changed or deactivated. Logging out...` upon exiting via `0. Back`
-* [ ] `0. Back` — returns to Admin Dashboard
+- [ ] `1. Add User` — validates name (max 100), email format & uniqueness (max 100), password (min 8 chars), role (`ADMIN`/`USER`, blank defaults to `USER`, invalid role rejected)
+- [x] `2. View All Active Users` — displays active users with `ROLE`, `STATUS`, `CREATED`, and `Total`
+- [ ] `3. View All Archived Users` — displays archived users
+- [ ] `4. Search Users` — rejects blank keyword; filters active users by name or email
+- [ ] `5. Find User by ID` — displays user details or `✖ User not found.`
+- [ ] `6. Find User by Email` — finds user by email (case-insensitive) or shows `✖ User not found.`
+- [ ] `7. Update User` — Enter keeps current name/email/role; blank password keeps existing BCrypt hash; non-blank password requires min **8** chars *(note: editing the seeded `admin` account fails `EMAIL_REGEX` unless its email is changed to a valid format)*
+- [ ] `8. Archive User` — archives selected active user
+- [ ] `9. Restore User` — restores selected archived user
+- [ ] `10. Delete User` — asks `(y/n)` confirmation; `n` cancels; deleting user with borrow records triggers FK (`1451`) guard
+- [ ] **Anti-lockout guard** — blocks archiving, deleting, or demoting the last active `ADMIN`
+- [ ] **Self-deactivation / role-change logout** — *(create a second active `ADMIN` first)* archiving, deleting, or demoting the currently signed-in `ADMIN` triggers `⚠ Your account was changed or deactivated. Logging out...` upon exiting via `0. Back`
+- [x] `0. Back` — returns to Admin Dashboard
 
 ### 4.5 Borrow Records Management (`BorrowRecordView.java` / `BorrowRecordServiceImpl.java`)
 
-* [ ] `1. Issue Book to Borrower` — selects active `USER` borrower and available book; defaults due date to `+7 days`; rejects past due date; updates stock & inserts `BORROWED` (`-1`) log
-* [ ] `2. Process Book Return` — selects active borrow record; defaults return date to today; rejects return date before `borrow_date`; restores stock & inserts `RETURNED` (`+1`) log
-* [ ] `3. View Active Borrows` — displays unreturned records (`BORROWED` / `OVERDUE`)
-* [ ] `4. View Overdue Borrows` — displays past-due unreturned records flagged as `OVERDUE` *(test after moving a due date before today via option `8`)*
-* [ ] `5. View All Borrow Records` — displays active, overdue, and returned records
-* [ ] `6. Search Borrow Records` — rejects blank keyword; filters by borrower, email, book title, or effective status
-* [ ] `7. Find Record by ID` — displays record details or `✖ Borrow record not found.`
-* [ ] `8. Update Due Date` — selects active record; Enter keeps current due date; rejects date before `borrow_date`; sets status to `OVERDUE` when past due and back to `BORROWED` when moved to today or later
-* [ ] `9. Delete Returned Record` — lists only `RETURNED` records; asks `(y/n)` confirmation; `n` cancels
-* [ ] `0. Back` — returns to Admin Dashboard
+- [ ] `1. Issue Book to Borrower` — selects active `USER` borrower and available book; defaults due date to `+7 days`; rejects past due date; updates stock & inserts `BORROWED` (`-1`) log
+- [ ] `2. Process Book Return` — selects active borrow record; defaults return date to today; rejects return date before `borrow_date`; restores stock & inserts `RETURNED` (`+1`) log
+- [ ] `3. View Active Borrows` — displays unreturned records (`BORROWED` / `OVERDUE`)
+- [ ] `4. View Overdue Borrows` — displays past-due unreturned records flagged as `OVERDUE` *(test after moving a due date before today via option `8`)*
+- [x] `5. View All Borrow Records` — displays active, overdue, and returned records
+- [ ] `6. Search Borrow Records` — rejects blank keyword; filters by borrower, email, book title, or effective status
+- [ ] `7. Find Record by ID` — displays record details or `✖ Borrow record not found.`
+- [ ] `8. Update Due Date` — selects active record; Enter keeps current due date; rejects date before `borrow_date`; sets status to `OVERDUE` when past due and back to `BORROWED` when moved to today or later
+- [ ] `9. Delete Returned Record` — lists only `RETURNED` records; asks `(y/n)` confirmation; `n` cancels
+- [x] `0. Back` — returns to Admin Dashboard
 
 ### 4.6 Inventory Logs (`InventoryLogView.java` / `InventoryLogServiceImpl.java` — Read-Only)
 
-* [ ] `1. View All Logs` — displays `ID`, `BOOK`, `ACTION`, `QTY` (with `+` for additions), `REMARKS`, `LOGGED AT`, and `Total`
-* [ ] `2. Search Logs` — rejects blank keyword; filters by book title, action, remarks, or exact book ID
-* [ ] `3. Find Log by ID` — displays log details or `✖ Log not found.`
-* [ ] Confirm **no Add, Update, or Delete options** exist in `INVENTORY LOGS MENU`
-* [ ] `0. Back` — returns to Admin Dashboard
+- [x] `1. View All Logs` — displays `ID`, `BOOK`, `ACTION`, `QTY` (with `+` for additions), `REMARKS`, `LOGGED AT`, and `Total`
+- [x] `2. Search Logs` — rejects blank keyword; filters by book title, action, remarks, or exact book ID
+- [ ] `3. Find Log by ID` — displays log details or `✖ Log not found.`
+- [ ] Confirm **no Add, Update, or Delete options** exist in `INVENTORY LOGS MENU`
+- [x] `0. Back` — returns to Admin Dashboard
 
 ## 5. Data Integrity, Security, UI & Documentation
 
-* [ ] All accounts in `users` store **BCrypt hashes** (`$2a$10$...`), never plain text
-* [ ] Stock integrity: `available_copies >= 0` and `available_copies <= total_copies` in phpMyAdmin
-* [ ] Active and overdue loans store `return_date` as `NULL` in phpMyAdmin and display `N/A` in CLI
-* [ ] Long titles, names, bios, emails, categories, and remarks truncate cleanly with `...` and borders align
-* [ ] Book ID `11` (`El Filibusterismo`) spelling is accurate in `books` *(raw dump log ID `14` still reads `"El Filibustrerimo"`, row `#17` for *Atomic Habits* is missing, and row `#18` is an unmatched `RETURNED` `+3` for Book `7` with `NULL` remarks unless patched)*
-* [ ] `README.md` renders cleanly on GitHub (no literal `\` escapes, no duplicate headings, and working links to `library_use_case_diagram.png`, `library_inventory_db_erd.png`, `role_based_flowchart.png`, and `TEST_CHECKLIST.md`)
+- [ ] All accounts in `users` store **BCrypt hashes** (`$2a$10$...`), never plain text
+- [ ] Stock integrity: `available_copies >= 0` and `available_copies <= total_copies` in phpMyAdmin
+- [ ] Active and overdue loans store `return_date` as `NULL` in phpMyAdmin and display `N/A` in CLI
+- [ ] Long titles, names, bios, emails, categories, and remarks truncate cleanly with `...` and borders align
+- [ ] Book ID `11` (`El Filibusterismo`) spelling is accurate in `books` *(raw dump log ID `14` still reads `"El Filibustrerimo"`, row `#17` for *Atomic Habits* is missing, and row `#18` is an unmatched `RETURNED` `+3` for Book `7` with `NULL` remarks unless patched)*
+- [ ] `README.md` renders cleanly on GitHub (no literal `\` escapes, no duplicate headings, and working links to `library_use_case_diagram.png`, `library_inventory_db_erd.png`, `role_based_flowchart.png`, and `TEST_CHECKLIST.md`)
 
 ## 6. Notes / Bugs Found
 
@@ -188,5 +188,5 @@
 | Tester | Date Tested | Result (Pass / Issues Found) | Notes |
 | :--- | :--- | :--- | :--- |
 | Lyzza Soto | 2026-12-29 | Pass | No Issues Found |
-| Daniela Valdez | *YYYY-MM-DD* | Pending | |
+| Daniela Valdez | 2026-12-29 | Pass | No Issues Found |
 | Ethel Jan Estaris | *YYYY-MM-DD* | Pending | |
